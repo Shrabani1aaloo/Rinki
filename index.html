@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: linear-gradient(135deg, #ff9eb5, #ffb3c6, #e0b3ff, #b3e5ff) !important;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* floating sticker images */
+.sticker {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  animation: float 6s infinite ease-in-out;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-25px); }
+  100% { transform: translateY(0px); }
+}
+
+/* center box */
+.center {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+h2 {
+  font-family: 'Pacifico', cursive;
+  color: #ff4d88;
+}
+
+/* cute button */
+.cute-btn {
+  background: #ff8fab;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 30px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* moving bubble */
+#movingSticker {
+  position: absolute;
+  background: white;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+
+/* hidden */
+.hidden { display: none; }
+
+/* final */
+#final {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8) translate(-50%, -50%);}
+  to { opacity: 1; transform: scale(1) translate(-50%, -50%);}
+}
+
+/* heart image */
+.heart-img {
+  width: 320px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(255, 105, 180, 0.6);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px pink; }
+  to { box-shadow: 0 0 25px hotpink; }
+}
+
+/* confetti */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: pink;
+  top: 0;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+
+/* sparkle trail */
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparkleFade 1s linear forwards;
+}
+
+@keyframes sparkleFade {
+  to { opacity: 0; transform: scale(2); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC BUTTON -->
+<button onclick="playMusic()" style="
+position: fixed;
+top: 15px;
+right: 15px;
+background: linear-gradient(135deg, #ff8fab, #ffb3c6);
+color: white;
+border: none;
+padding: 10px 18px;
+border-radius: 25px;
+cursor: pointer;
+box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+z-index: 1000;
+">
+🎶 Play Song 💖
+</button>
+
+<audio id="music" src="song.mp3" loop></audio>
+
+<!-- STICKERS -->
+<img src="https://cdn-icons-png.flaticon.com/512/2583/2583344.png" class="sticker" style="top:10%; left:10%;">
+<img src="https://cdn-icons-png.flaticon.com/512/742/742751.png" class="sticker" style="top:20%; right:10%;">
+<img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" class="sticker" style="bottom:15%; left:20%;">
+<img src="https://cdn-icons-png.flaticon.com/512/616/616490.png" class="sticker" style="bottom:10%; right:15%;">
+
+<!-- START -->
+<div class="center" id="start">
+  <h2>Open your surprise 🎁</h2>
+  <button class="cute-btn" onclick="startGame()">Open 💌</button>
+</div>
+
+<!-- MOVING -->
+<div id="movingSticker" class="hidden">click me 💖</div>
+
+<!-- FINAL -->
+<div id="final" class="hidden">
+  <h1 style="color:#ff4d88;">Happy Birthday 💖</h1>
+
+  <img src="rinki.jpeg" class="heart-img">
+
+  <p style="max-width:500px; margin:auto; color:#444;">
+    You are literally one of the best people in my life 💕  
+    I’m so lucky to have you.  
+    I hope this little surprise made you smile 🥺💖  
+    Stay happy, stay healthy, and never change ✨  
+    Happy Birthday 🎂💞
+  </p>
+</div>
+
+<script>
+let clicks = 0;
+
+const texts = [
+  "no here! 🐰",
+  "hehe try again ✨",
+  "almost there 🌸",
+  "you got this 💕",
+  "last one!! 💖"
+];
+
+function playMusic() {
+  document.getElementById("music").play();
+}
+
+function startGame() {
+  document.getElementById("start").classList.add("hidden");
+  let btn = document.getElementById("movingSticker");
+  btn.classList.remove("hidden");
+  move(btn);
+}
+
+function move(btn) {
+  let x = Math.random() * (window.innerWidth - 120);
+  let y = Math.random() * (window.innerHeight - 80);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+document.getElementById("movingSticker").onclick = function() {
+  clicks++;
+  if (clicks < 5) {
+    this.innerText = texts[clicks-1];
+    move(this);
+  } else {
+    showFinal();
+  }
+};
+
+function showFinal() {
+  document.getElementById("movingSticker").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+  confetti();
+}
+
+function confetti() {
+  for (let i = 0; i < 80; i++) {
+    let c = document.createElement("div");
+    c.classList.add("confetti");
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(c);
+  }
+}
+
+/* sparkle trail */
+document.addEventListener("mousemove", e => {
+  let s = document.createElement("div");
+  s.className = "sparkle";
+  s.style.left = e.clientX + "px";
+  s.style.top = e.clientY + "px";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1000);
+});
+</script>
+
+</body>
+</html>
